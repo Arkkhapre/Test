@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#35121f">
+<title>सस्नेह निमंत्रण | Sumit & Ankita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Marcellus&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+ --wine:#35121f;--wine2:#571d31;--wine3:#762d43;--sand:#f2dfc2;--sand2:#e8cda8;
+ --gold:#c99b62;--gold2:#f0d5a6;--rose:#bd7880;--ink:#44242b;--paper:#fff8ed;
+ --serif:"Marcellus",serif;--dev:"Tiro Devanagari Marathi","Noto Sans Devanagari",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#75404b 0,#30111d 58%,#1e0c15 100%);color:var(--paper);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+button{font:inherit}
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:linear-gradient(145deg,#32101d,#6a293c);transition:opacity .9s,visibility .9s}
+#intro.hide{opacity:0;visibility:hidden}
+.intro-inner{text-align:center;padding:28px;animation:rise 1.2s both}
+.intro-mark{width:92px;height:92px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 22px;color:var(--gold2);font-size:35px;box-shadow:0 0 45px #d2a36a30}
+.intro-kicker{font-family:var(--dev);color:var(--gold2);letter-spacing:2px;font-size:18px}
+.intro-names{font-family:var(--serif);font-size:clamp(36px,9vw,62px);margin:12px 0;color:#fff3df}
+.intro-sub{font-family:var(--dev);font-size:15px;color:#e6c9b4}
+.enter{margin-top:28px;border:1px solid var(--gold);background:transparent;color:var(--gold2);padding:12px 27px;border-radius:40px;letter-spacing:1.5px;font-size:11px;cursor:pointer}
+.page{max-width:760px;margin:auto;padding:22px 16px 55px;position:relative}
+.topline{display:flex;justify-content:center;align-items:center;gap:13px;color:var(--gold2);font-family:var(--dev);font-size:14px;letter-spacing:1px;margin:8px 0 20px}
+.topline:before,.topline:after{content:"";height:1px;width:42px;background:linear-gradient(90deg,transparent,var(--gold))}
+.topline:after{transform:scaleX(-1)}
+.invite-card{position:relative;overflow:hidden;border:1px solid #d0a56e;border-radius:190px 190px 24px 24px;padding:16px;background:linear-gradient(150deg,#f8e8cf,#e9cda9 45%,#f8e8cf);color:var(--ink);box-shadow:0 24px 80px #10050b80,inset 0 0 0 5px #f7e9d3,inset 0 0 0 6px #c99b62}
+.arch-inner{border:1px solid #c99b62;border-radius:175px 175px 16px 16px;min-height:790px;position:relative;overflow:hidden;padding:54px 25px 34px;text-align:center;background:radial-gradient(ellipse at 50% 18%,#fff7e9 0,#f4dfc4 58%,#e9cba8 100%)}
+.arch-inner:before,.arch-inner:after{content:"";position:absolute;inset:14px;border:1px solid #c99b6270;border-radius:165px 165px 10px 10px;pointer-events:none}
+.arch-inner:after{inset:21px;border-color:#c99b6240;border-radius:160px 160px 8px 8px}
+.corner{position:absolute;color:#b7804d;font-size:25px;z-index:1;opacity:.85}
+.c1{top:32px;left:28px}.c2{top:32px;right:28px}.c3{bottom:24px;left:28px}.c4{bottom:24px;right:28px}
+.mandala{width:84px;height:84px;border:1px solid #c89b64;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;color:#a86c48;position:relative}
+.mandala:before,.mandala:after{content:"";position:absolute;inset:7px;border:1px dashed #bd8b58;border-radius:50%}
+.mandala:after{inset:-6px;border-color:#d5b184}
+.mandala span{font-size:32px}
+.eyebrow{font-family:var(--dev);font-size:17px;color:#87513f;letter-spacing:1px;margin:8px 0}
+.invite-title{font-family:var(--dev);font-size:clamp(28px,6vw,39px);font-weight:600;color:#612b39;margin:9px 0 5px}
+.invite-copy{font-family:var(--dev);font-size:15px;line-height:2;color:#694b42;max-width:490px;margin:14px auto}
+.names{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto 18px;flex-wrap:wrap}
+.person{min-width:120px}
+.person-name{font-family:var(--serif);font-size:clamp(34px,8vw,48px);color:#541c30;line-height:1.12}
+.person-label{font-family:var(--dev);font-size:12px;color:#95634b;margin-top:8px}
+.amp{font-family:var(--serif);font-size:26px;color:#b78350;font-style:italic}
+.ornament{display:flex;align-items:center;justify-content:center;gap:12px;color:#b57c4d;margin:20px auto}
+.ornament:before,.ornament:after{content:"";height:1px;width:64px;background:linear-gradient(90deg,transparent,#bb8c5b)}
+.ornament:after{transform:scaleX(-1)}
+.detail-date{font-family:var(--serif);font-size:25px;color:#61283a;letter-spacing:1px;margin:7px 0}
+.detail-time{font-family:var(--dev);font-size:16px;color:#81523f}
+.count-wrap{margin:24px auto 16px;max-width:450px}
+.count-title{font-family:var(--dev);font-size:13px;color:#885b46;letter-spacing:1px;margin-bottom:12px}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.count-cell{border:1px solid #c79b6d;background:#fff5e6a8;border-radius:10px;padding:10px 4px 8px;box-shadow:0 4px 12px #87563812}
+.count-num{font-family:var(--serif);font-size:clamp(23px,6vw,31px);color:#5a2033;display:block;font-variant-numeric:tabular-nums}
+.count-unit{font-family:var(--dev);font-size:11px;color:#92644c}
+.venue-block{max-width:500px;margin:22px auto 0;padding:15px 12px;border-top:1px solid #c89d6c;border-bottom:1px solid #c89d6c}
+.venue-label{font-family:var(--dev);font-size:13px;color:#956347;margin-bottom:7px}
+.venue-name{font-family:var(--dev);font-size:18px;color:#5b2837;font-weight:600;line-height:1.7}
+.venue-address{font-family:var(--dev);font-size:13px;line-height:1.9;color:#725044;margin-top:5px}
+.family{font-family:var(--dev);font-size:13px;line-height:1.9;color:#825644;margin:17px auto 0;max-width:480px}
+.blessing{font-family:var(--dev);font-size:16px;color:#7b4a3d;margin:17px 0 0}
+.foot-om{font-family:var(--serif);font-size:12px;color:#a36e49;letter-spacing:2px;margin-top:19px}
+.floating{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.petal{position:absolute;top:-30px;width:12px;height:18px;background:linear-gradient(145deg,#e6a9a3,#bd6674);border-radius:100% 0 100% 0;opacity:.7;animation:fall linear infinite}
+.heart{position:absolute;color:#d99a9b;opacity:.55;animation:float 7s ease-in-out infinite}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(650deg)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-22px) rotate(8deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px auto 0;max-width:580px}
+.action{border:1px solid #cda16f;background:linear-gradient(135deg,#6a263d,#3e1425);color:#f7e3c6;border-radius:30px;padding:12px 17px;min-height:44px;font-size:12px;letter-spacing:.3px;cursor:pointer;box-shadow:0 8px 20px #10050b30;transition:transform .2s,filter .2s}
+.action:hover{transform:translateY(-2px);filter:brightness(1.13)}
+.action.secondary{background:transparent;color:#f1d6b4}
+.section{margin:28px auto 0;padding:23px 20px;border:1px solid #c99b6255;border-radius:18px;background:linear-gradient(145deg,#fff8ed12,#d7a9780a);text-align:center;backdrop-filter:blur(8px)}
+.section h2{font-family:var(--dev);font-weight:500;color:var(--gold2);font-size:22px;margin:0 0 10px}
+.section p{font-family:var(--dev);font-size:14px;line-height:1.9;color:#f0ddca;margin:7px auto;max-width:530px}
+.music-row{display:flex;justify-content:center;align-items:center;gap:13px;flex-wrap:wrap;margin-top:15px}
+.music-note{font-size:22px;color:var(--gold2);animation:float 3s infinite}
+.music-state{font-size:11px;color:#d9b88f;letter-spacing:1px}
+.modal-backdrop{position:fixed;inset:0;background:#10070bd9;z-index:30;display:none;place-items:center;padding:16px}
+.modal-backdrop.open{display:grid}
+.modal{width:min(100%,520px);max-height:90vh;overflow:auto;background:#f7e8d2;color:#492632;border-radius:18px;padding:22px;box-shadow:0 25px 90px #0009}
+.modal h2{font-family:var(--dev);font-size:22px;margin:0 0 16px;color:#60263a}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+.field label{font-family:var(--dev);font-size:12px;color:#795343}
+.field input,.field textarea{width:100%;border:1px solid #d0ae88;background:#fffaf2;border-radius:9px;padding:10px;color:#44242b;font:13px "DM Sans",sans-serif;outline:none}
+.field textarea{min-height:65px;resize:vertical}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:17px}
+.modal-actions button{border:0;border-radius:30px;padding:10px 17px;cursor:pointer}
+.save{background:#572036;color:#fff0d9}.cancel{background:#e6d2b9;color:#593443}
+.note{font-size:11px;color:#8a6957;margin:12px 0 0;line-height:1.6}
+@media(max-width:480px){
+ .page{padding:15px 10px 38px}.invite-card{padding:10px;border-radius:150px 150px 20px 20px}
+ .arch-inner{padding:48px 15px 28px;min-height:760px;border-radius:138px 138px 12px 12px}
+ .arch-inner:before{inset:10px;border-radius:130px 130px 8px 8px}.arch-inner:after{inset:16px;border-radius:125px 125px 7px 7px}
+ .invite-copy{font-size:14px}.names{gap:8px}.person{min-width:105px}.countdown{gap:5px}
+ .count-cell{padding:9px 2px 7px}.venue-name{font-size:16px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="intro">
+ <div class="intro-inner">
+  <div class="intro-mark">☸</div>
+  <div class="intro-kicker">|| Namo Buddhay ||</div>
+  <div class="intro-names">Sumit <span style="color:#d6aa75">&</span> Ankita</div>
+  <div class="intro-sub">एका सुंदर सहप्रवासाची मंगल सुरुवात…</div>
+  <button class="enter" id="enterBtn">OPEN INVITATION ✦</button>
+ </div>
+</div>
+<div class="floating" id="floating"></div>
+<main class="page">
+ <div class="topline">|| Namo Buddhay ||</div>
+ <article class="invite-card" id="invitationCard">
+  <div class="arch-inner">
+   <span class="corner c1">❧</span><span class="corner c2">❧</span><span class="corner c3">❦</span><span class="corner c4">❦</span>
+   <div class="mandala"><span>☸</span></div>
+   <div class="eyebrow">॥ बुद्धं शरणं गच्छामि ॥</div>
+   <h1 class="invite-title">सस्नेह निमंत्रण</h1>
+   <p class="invite-copy" id="inviteMessage">आमच्या आयुष्यातील एका नव्या आणि सुंदर पर्वाची सुरुवात होत आहे. या मंगल क्षणी आपल्या प्रेमळ उपस्थितीने आणि आशीर्वादाने आमचा आनंद द्विगुणित करावा, हीच नम्र विनंती.</p>
+   <div class="ornament">✧ ❀ ✧</div>
+   <div class="names">
+    <div class="person"><div class="person-name" id="groomName">Sumit</div><div class="person-label">चि. सौ. कां. पक्षाकडून</div></div>
+    <div class="amp">&</div>
+    <div class="person"><div class="person-name" id="brideName">Ankita</div><div class="person-label">चि. सौ. कां. पक्षाकडून</div></div>
+   </div>
+   <p class="invite-copy" style="margin-top:4px">यांचा शुभविवाह सोहळा</p>
+   <div class="detail-date" id="dateText">२ जानेवारी २०२७</div>
+   <div class="detail-time" id="timeText">सकाळी ११:३० वाजता</div>
+   <div class="count-wrap">
+    <div class="count-title">आनंदाच्या क्षणांची उलटी गिनती</div>
+    <div class="countdown">
+     <div class="count-cell"><span class="count-num" id="days">000</span><span class="count-unit">दिवस</span></div>
+     <div class="count-cell"><span class="count-num" id="hours">00</span><span class="count-unit">तास</span></div>
+     <div class="count-cell"><span class="count-num" id="minutes">00</span><span class="count-unit">मिनिटे</span></div>
+     <div class="count-cell"><span class="count-num" id="seconds">00</span><span class="count-unit">सेकंद</span></div>
+    </div>
+   </div>
+   <div class="venue-block">
+    <div class="venue-label">विवाहस्थळ</div>
+    <div class="venue-name" id="venueName">Sant Gajanan Sanskrutik Sabhagruha</div>
+    <div class="venue-address" id="venueAddress">Saoner–Nagpur Road, Pimpla (Dak. Bangla),<br>Taluka – Saoner, District – Nagpur, Maharashtra.</div>
+   </div>
+   <div class="family" id="familyText"></div>
+   <div class="blessing">आपली उपस्थिती हीच आमच्यासाठी अनमोल भेट!</div>
+   <div class="foot-om">☸ &nbsp; MAY ALL BEINGS BE HAPPY &nbsp; ☸</div>
+  </div>
+ </article>
+ <div class="actions">
+  <button class="action" id="editBtn">✎ Edit Invitation</button>
+  <button class="action" id="shareBtn">↗ Share on WhatsApp</button>
+  <button class="action" id="downloadBtn">⇩ Save as PNG</button>
+  <button class="action secondary" id="musicBtn">♫ Play Celebration Music</button>
+  <button class="action secondary" id="mapBtn">⌖ Open Venue Map</button>
+ </div>
+ <section class="section">
+  <h2>आपली प्रेमळ उपस्थिती अपेक्षित</h2>
+  <p>आपल्या शुभेच्छा, प्रेम आणि आशीर्वादांनी हा आनंदसोहळा अधिक सुंदर होईल. चला, या नव्या प्रवासाच्या साक्षीदार होऊया.</p>
+  <div class="music-row"><span class="music-note">♫</span><span class="music-state" id="musicState">A LITTLE MUSIC, A LOT OF LOVE</span><span class="music-note">♪</span></div>
+ </section>
+</main>
+<div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal">
+  <h2 id="modalTitle">निमंत्रण संपादित करा</h2>
+  <div class="fields">
+   <div class="field"><label for="editGroom">Groom name</label><input id="editGroom"></div>
+   <div class="field"><label for="editBride">Bride name</label><input id="editBride"></div>
+   <div class="field"><label for="editDate">Wedding date</label><input id="editDate" type="date"></div>
+   <div class="field"><label for="editTime">Wedding time (24-hour)</label><input id="editTime" type="time"></div>
+   <div class="field full"><label for="editVenue">Venue name</label><input id="editVenue"></div>
+   <div class="field full"><label for="editAddress">Full venue address</label><textarea id="editAddress"></textarea></div>
+   <div class="field full"><label for="editFamily">Family details (optional)</label><input id="editFamily" placeholder="कुटुंबीयांची नावे / परिवार"></div>
+   <div class="field full"><label for="editMessage">Invitation message</label><textarea id="editMessage"></textarea></div>
+  </div>
+  <p class="note">बदल या पानावर लगेच लागू होतील. सुरुवातीचे तपशील खाली JavaScript मधील CONFIG मध्येही संपादित करू शकता.</p>
+  <div class="modal-actions"><button class="cancel" id="cancelEdit">Cancel</button><button class="save" id="saveEdit">Save changes</button></div>
+ </div>
+</div>
+<script>
+/* EDIT ALL INVITATION DETAILS HERE */
+const CONFIG = {
+  groom: "Sumit",
+  bride: "Ankita",
+  date: "2027-01-02",       // YYYY-MM-DD
+  time: "11:30",            // 24-hour format; interpreted as India Standard Time
+  venue: "Sant Gajanan Sanskrutik Sabhagruha",
+  address: "Saoner–Nagpur Road, Pimpla (Dak. Bangla),\\nTaluka – Saoner, District – Nagpur, Maharashtra.",
+  family: "",               // Optional: add family names/details
+  message: "आमच्या आयुष्यातील एका नव्या आणि सुंदर पर्वाची सुरुवात होत आहे. या मंगल क्षणी आपल्या प्रेमळ उपस्थितीने आणि आशीर्वादाने आमचा आनंद द्विगुणित करावा, हीच नम्र विनंती."
+};
+
+const $ = id => document.getElementById(id);
+const marathiDigits = s => String(s).replace(/\d/g, d => "०१२३४५६७८९"[d]);
+function parseIST(date, time) {
+  const [y,m,d] = date.split("-").map(Number);
+  const [hh,mm] = time.split(":").map(Number);
+  // IST is UTC+05:30; using UTC arithmetic avoids device timezone differences.
+  return Date.UTC(y, m-1, d, hh-5, mm-30, 0);
+}
+function formatMarathiDate(dateStr) {
+  const [y,m,d] = dateStr.split("-").map(Number);
+  const months = ["जानेवारी","फेब्रुवारी","मार्च","एप्रिल","मे","जून","जुलै","ऑगस्ट","सप्टेंबर","ऑक्टोबर","नोव्हेंबर","डिसेंबर"];
+  return `${marathiDigits(d)} ${months[m-1]} ${marathiDigits(y)}`;
+}
+function formatMarathiTime(time) {
+  let [h,m] = time.split(":").map(Number);
+  const part = h < 12 ? "सकाळी" : (h < 17 ? "दुपारी" : "सायंकाळी");
+  return `${part} ${marathiDigits(String(h).padStart(2,"0"))}:${marathiDigits(String(m).padStart(2,"0"))} वाजता`;
+}
+function render() {
+  $("groomName").textContent = CONFIG.groom;
+  $("brideName").textContent = CONFIG.bride;
+  $("dateText").textContent = formatMarathiDate(CONFIG.date);
+  $("timeText").textContent = formatMarathiTime(CONFIG.time);
+  $("venueName").textContent = CONFIG.venue;
+  $("venueAddress").innerHTML = CONFIG.address.split("\\n").map(escapeHTML).join("<br>");
+  $("familyText").textContent = CONFIG.family;
+  $("familyText").style.display = CONFIG.family.trim() ? "block" : "none";
+  $("inviteMessage").textContent = CONFIG.message;
+  document.title = `सस्नेह निमंत्रण | ${CONFIG.groom} & ${CONFIG.bride}`;
+}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function updateCountdown() {
+  const diff = parseIST(CONFIG.date, CONFIG.time) - Date.now();
+  if (diff <= 0) {
+    ["days","hours","minutes","seconds"].forEach(id => $(id).textContent = "00");
+    $("days").textContent = "०";
+    $("countdown")?.setAttribute("aria-label","The celebration has begun");
+    return;
+  }
+  const total = Math.floor(diff/1000);
+  const d = Math.floor(total/86400), h = Math.floor(total%86400/3600), m = Math.floor(total%3600/60), s = total%60;
+  $("days").textContent = marathiDigits(String(d).padStart(3,"0"));
+  $("hours").textContent = marathiDigits(String(h).padStart(2,"0"));
+  $("minutes").textContent = marathiDigits(String(m).padStart(2,"0"));
+  $("seconds").textContent = marathiDigits(String(s).padStart(2,"0"));
+}
+function shareInvitation() {
+  const address = CONFIG.address.replace(/\\n/g,", ");
+  const text = `|| Namo Buddhay ||\\nसस्नेह निमंत्रण 💛\\n${CONFIG.groom} & ${CONFIG.bride} यांचा विवाहसोहळा\\nदिनांक: ${formatMarathiDate(CONFIG.date)}\\nवेळ: ${formatMarathiTime(CONFIG.time)}\\nस्थळ: ${CONFIG.venue}\\n${address}\\nआपली उपस्थिती प्रार्थनीय!`;
+  const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+  window.open(url,"_blank","noopener,noreferrer");
+}
+function openMap() {
+  const q = encodeURIComponent(`${CONFIG.venue}, ${CONFIG.address.replace(/\\n/g,", ")}`);
+  window.open(`https://www.google.com/maps/search/?api=1&query=${q}`,"_blank","noopener,noreferrer");
+}
+function openEditor() {
+  $("editGroom").value=CONFIG.groom; $("editBride").value=CONFIG.bride;
+  $("editDate").value=CONFIG.date; $("editTime").value=CONFIG.time;
+  $("editVenue").value=CONFIG.venue; $("editAddress").value=CONFIG.address.replace(/\\n/g,"\n");
+  $("editFamily").value=CONFIG.family; $("editMessage").value=CONFIG.message;
+  $("editModal").classList.add("open");
+}
+function saveEditor() {
+  CONFIG.groom=$("editGroom").value.trim()||CONFIG.groom;
+  CONFIG.bride=$("editBride").value.trim()||CONFIG.bride;
+  CONFIG.date=$("editDate").value||CONFIG.date; CONFIG.time=$("editTime").value||CONFIG.time;
+  CONFIG.venue=$("editVenue").value.trim()||CONFIG.venue;
+  CONFIG.address=$("editAddress").value.trim().replace(/\n/g,"\\n")||CONFIG.address;
+  CONFIG.family=$("editFamily").value.trim();
+  CONFIG.message=$("editMessage").value.trim()||CONFIG.message;
+  render(); updateCountdown(); $("editModal").classList.remove("open");
+}
+function makePetals() {
+  const root=$("floating");
+  for(let i=0;i<24;i++){
+    const p=document.createElement("i");p.className="petal";
+    p.style.left=(Math.random()*100)+"%";
+    p.style.animationDuration=(9+Math.random()*13)+"s";
+    p.style.animationDelay=(-Math.random()*18)+"s";
+    p.style.setProperty("--drift",(Math.random()*180-90)+"px");
+    p.style.transform=`scale(${.55+Math.random()*.8})`;
+    root.appendChild(p);
+  }
+  for(let i=0;i<7;i++){
+    const h=document.createElement("span");h.className="heart";h.textContent="♡";
+    h.style.left=(5+Math.random()*90)+"%";h.style.top=(12+Math.random()*75)+"%";
+    h.style.fontSize=(17+Math.random()*17)+"px";h.style.animationDelay=(-Math.random()*7)+"s";
+    root.appendChild(h);
+  }
+}
+// Synthesized celebration sound: soft flute-like notes with bell harmonics; starts only on tap.
+let audioCtx=null, musicTimer=null, musicPlaying=false, noteIndex=0;
+const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5];
+function playNote(freq, when) {
+  const ctx=audioCtx;
+  const flute=ctx.createOscillator(), fluteGain=ctx.createGain();
+  flute.type="sine"; flute.frequency.setValueAtTime(freq,when);
+  const vibrato=ctx.createOscillator(), vibratoGain=ctx.createGain();
+  vibrato.frequency.value=5.2; vibratoGain.gain.value=2.4;
+  vibrato.connect(vibratoGain);vibratoGain.connect(flute.frequency);
+  fluteGain.gain.setValueAtTime(0,when);fluteGain.gain.linearRampToValueAtTime(.075,when+.08);
+  fluteGain.gain.exponentialRampToValueAtTime(.001,when+1.05);
+  flute.connect(fluteGain);fluteGain.connect(ctx.destination);
+  const bell=ctx.createOscillator(), bellGain=ctx.createGain();
+  bell.type="sine";bell.frequency.value=freq*2.01;
+  bellGain.gain.setValueAtTime(.0001,when);bellGain.gain.linearRampToValueAtTime(.022,when+.012);
+  bellGain.gain.exponentialRampToValueAtTime(.0001,when+.8);
+  bell.connect(bellGain);bellGain.connect(ctx.destination);
+  flute.start(when);flute.stop(when+1.1);bell.start(when);bell.stop(when+.85);
+  vibrato.start(when);vibrato.stop(when+1.1);
+}
+async function toggleMusic(){
+  if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended") await audioCtx.resume();
+  if(musicPlaying){
+    clearInterval(musicTimer);musicPlaying=false;
+    $("musicBtn").textContent="♫ Play Celebration Music";$("musicState").textContent="MUSIC PAUSED";
+  }else{
+    musicPlaying=true; noteIndex=0;
+    const tick=()=>{if(!musicPlaying)return;playNote(melody[noteIndex%melody.length],audioCtx.currentTime);noteIndex++;};
+    tick();musicTimer=setInterval(tick,560);
+    $("musicBtn").textContent="Ⅱ Pause Music";$("musicState").textContent="A SOFT FLUTE-CHIME CELEBRATION";
+  }
+}
+async function downloadPNG(){
+  const btn=$("downloadBtn");const old=btn.textContent;btn.textContent="Preparing…";btn.disabled=true;
+  try{
+    await document.fonts.ready;
+    if(typeof html2canvas==="undefined") throw new Error("Image renderer unavailable");
+    const canvas=await html2canvas($("invitationCard"),{scale:3,useCORS:true,backgroundColor:null,logging:false});
+    const link=document.createElement("a");link.download=`${CONFIG.groom}-${CONFIG.bride}-wedding-invitation.png`;
+    link.href=canvas.toDataURL("image/png");link.click();
+  }catch(e){alert("PNG तयार करता आले नाही. कृपया इंटरनेट कनेक्शन तपासून पुन्हा प्रयत्न करा.");}
+  finally{btn.textContent=old;btn.disabled=false;}
+}
+$("enterBtn").addEventListener("click",()=>{$("intro").classList.add("hide");});
+$("editBtn").addEventListener("click",openEditor);
+$("cancelEdit").addEventListener("click",()=>$("editModal").classList.remove("open"));
+$("saveEdit").addEventListener("click",saveEditor);
+$("shareBtn").addEventListener("click",shareInvitation);
+$("mapBtn").addEventListener("click",openMap);
+$("musicBtn").addEventListener("click",toggleMusic);
+$("downloadBtn").addEventListener("click",downloadPNG);
+$("editModal").addEventListener("click",e=>{if(e.target===$("editModal"))$("editModal").classList.remove("open");});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("editModal").classList.remove("open");});
+render();updateCountdown();setInterval(updateCountdown,1000);makePetals();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</body>
+</html>
